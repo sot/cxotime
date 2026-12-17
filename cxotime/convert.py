@@ -177,7 +177,7 @@ def convert_jd1_jd2_to_greta(jd1, jd2):
                 for x in date.flat
             ]
         )
-        out.shape = date.shape
+        out = out.reshape(date.shape)
     else:
         x = date  # 15 ns
         out = x[:4] + x[5:8] + "." + x[9:11] + x[12:14] + x[15:17] + x[18:21]  # 660 ns
@@ -194,7 +194,7 @@ def convert_jd1_jd2_to_maude(jd1, jd2):
             ]
         )
         out = out.astype("i8")
-        out.shape = date.shape
+        out = out.reshape(date.shape)
     else:
         x = date
         out = int(x[:4] + x[5:8] + x[9:11] + x[12:14] + x[15:17] + x[18:21])
