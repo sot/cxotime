@@ -520,7 +520,7 @@ class TimeGreta(TimeDate):
         else:
             out1 = parent.utc._time.value
         out = np.array([x[:7] + "." + x[7:13] + x[14:] for x in out1.flat])
-        out.shape = out1.shape
+        out = out.reshape(out1.shape)
         return out
 
     value = property(to_value)
